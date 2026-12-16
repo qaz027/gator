@@ -1,14 +1,19 @@
 package main
 
 import (
+	"database/sql"
 	"fmt"
 	"github.com/qaz027/gator/internal/config"
+	"github.com/qaz027/gator/internal/database"
 	"log"
 	"os"
 )
 
+import _ "github.com/lib/pq"
+
 type state struct {
 	cfg *config.Config
+	db  *database.Queries
 }
 
 func main() {
@@ -17,10 +22,20 @@ func main() {
 		log.Fatal(err)
 	}
 
-	s := state{cfg: &cfg}
+	dbURL := cfg.DBURL
+
+	db, err := sql.Open("postgres", dbURL)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	dbQueries := database.New(db)
+
+	s := state{cfg: &cfg, db: dbQueries}
 	commandsNew := commands{cmds: make(map[string]func(*state, command) error)}
 
 	commandsNew.register("login", handlerLogin)
+	commandsNew.register("register", handlerRegister)
 
 	if len(os.Args) < 2 {
 		fmt.Println("Not enough arguments provided")
@@ -34,4 +49,5 @@ func main() {
 		fmt.Println(err)
 		os.Exit(1)
 	}
+
 }
