@@ -36,6 +36,7 @@ func main() {
 
 	commandsNew.register("login", handlerLogin)
 	commandsNew.register("register", handlerRegister)
+	commandsNew.register("reset", handlerReset)
 
 	if len(os.Args) < 2 {
 		fmt.Println("Not enough arguments provided")

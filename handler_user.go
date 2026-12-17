@@ -46,3 +46,12 @@ func handlerRegister(s *state, cmd command) error {
 	fmt.Printf("Name: %v\nID: %v\nCreated: %v\nUpdated: %v\n", user.Name, user.ID, user.CreatedAt, user.UpdatedAt)
 	return nil
 }
+
+func handlerReset(s *state, cmd command) error {
+	err := s.db.Reset(context.Background())
+	if err != nil {
+		return fmt.Errorf("reset failed: %w", err)
+	}
+	fmt.Println("Reset successful")
+	return nil
+}
