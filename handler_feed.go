@@ -1,0 +1,29 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"github.com/google/uuid"
+	"github.com/qaz027/gator/internal/database"
+	"time"
+)
+
+func handlerAddFeed(s *state, cmd command) error {
+	if len(cmd.args) < 2 {
+		return fmt.Errorf("2 arguments are required")
+	}
+
+	currUser, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
+	if err != nil {
+		return fmt.Errorf("getting current user failed: %w", err)
+	}
+	dbParams := database.CreateFeedParams{ID: uuid.New(), CreatedAt: time.Now(), UpdatedAt: time.Now(), Name: cmd.args[0], Url: cmd.args[1], UserID: currUser.ID}
+
+	feed, err := s.db.CreateFeed(context.Background(), dbParams)
+	if err != nil {
+		return fmt.Errorf("feed creation failed: %w", err)
+	}
+
+	fmt.Printf("Name: %v\nID: %v\nCreated: %v\nUpdated: %v\nURL: %v\nUserID: %v\n", feed.Name, feed.ID, feed.CreatedAt, feed.UpdatedAt, feed.Url, feed.UserID)
+	return nil
+}

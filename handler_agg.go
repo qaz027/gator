@@ -13,7 +13,7 @@ func handlerAgg(s *state, cmd command) error {
 	if err != nil {
 		return fmt.Errorf("error with fetchfeed: %w", err)
 	}
-	fmt.Printf("%+v\n",rssFeed)
+	fmt.Printf("%+v\n", rssFeed)
 
 	return nil
 
