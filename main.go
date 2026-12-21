@@ -41,6 +41,8 @@ func main() {
 	commandsNew.register("agg", handlerAgg)
 	commandsNew.register("addfeed", handlerAddFeed)
 	commandsNew.register("feeds", handlerFeeds)
+	commandsNew.register("follow", handlerFollow)
+	commandsNew.register("following", handlerFollowing)
 
 	if len(os.Args) < 2 {
 		fmt.Println("Not enough arguments provided")
