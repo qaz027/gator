@@ -39,10 +39,10 @@ func main() {
 	commandsNew.register("reset", handlerReset)
 	commandsNew.register("users", handlerUsers)
 	commandsNew.register("agg", handlerAgg)
-	commandsNew.register("addfeed", handlerAddFeed)
+	commandsNew.register("addfeed", middlewareLoggedIn(handlerAddFeed))
 	commandsNew.register("feeds", handlerFeeds)
-	commandsNew.register("follow", handlerFollow)
-	commandsNew.register("following", handlerFollowing)
+	commandsNew.register("follow", middlewareLoggedIn(handlerFollow))
+	commandsNew.register("following", middlewareLoggedIn(handlerFollowing))
 
 	if len(os.Args) < 2 {
 		fmt.Println("Not enough arguments provided")
