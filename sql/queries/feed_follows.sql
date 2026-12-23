@@ -15,3 +15,7 @@ SELECT inserted_feed_follow.*, users.name as user_name, feeds.name as feed_name
 FROM  inserted_feed_follow
 INNER JOIN users ON inserted_feed_follow.user_id = users.ID
 INNER JOIN feeds ON inserted_feed_follow.feed_id = feeds.ID;
+
+-- name: DeleteFeedFollow :exec
+DELETE FROM feed_follows
+WHERE user_id = $1 AND feed_id = $2;
