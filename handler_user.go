@@ -59,7 +59,7 @@ func handlerReset(s *state, cmd command) error {
 func handlerUsers(s *state, cmd command) error {
 	users, err := s.db.GetUsers(context.Background())
 	if err != nil {
-		return fmt.Errorf("Getting Users failed: %w", err)
+		return fmt.Errorf("getting Users failed: %w", err)
 	}
 	for _, u := range users {
 		if u.Name == s.cfg.CurrentUserName {

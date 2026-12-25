@@ -10,7 +10,7 @@ import (
 
 func handlerFollow(s *state, cmd command, user database.User) error {
 	if len(cmd.args) < 1 {
-		return fmt.Errorf("Need url as an argument")
+		return fmt.Errorf("need url as an argument")
 	}
 
 	feed, err := s.db.GetFeedByURL(context.Background(), cmd.args[0])
@@ -41,11 +41,11 @@ func handlerFollowing(s *state, cmd command, user database.User) error {
 
 func handlerUnfollow(s *state, cmd command, user database.User) error {
 	if len(cmd.args) < 1 {
-		return fmt.Errorf("Need url as an argument")
+		return fmt.Errorf("needs url as an argument")
 	}
 	feed, err := s.db.GetFeedByURL(context.Background(), cmd.args[0])
 	if err != nil {
-		return fmt.Errorf("Error finding user feed: %w", err)
+		return fmt.Errorf("error finding user feed: %w", err)
 	}
 
 	feedParams := database.DeleteFeedFollowParams{UserID: user.ID, FeedID: feed.ID}
